@@ -52,6 +52,19 @@ github_download_url() {
     echo "$resp" | jq -r --arg f "$filter" '.assets[] | select(.name | test($f; "i")) | .browser_download_url' | head -1
 }
 
+github_latest_with_asset() {
+    local repo="$1" filter="${2:-AppImage}" max="${3:-3}"
+    local resp
+    resp=$(github_api "https://api.github.com/repos/$repo/releases?per_page=$max")
+    if [ "$resp" = "null" ]; then
+        echo "null"
+        return
+    fi
+    echo "$resp" | jq -r --arg f "$filter" '
+        [ .[] | select((.assets // []) | map(select(.name | test($f; "i"))) | length > 0) ][0].tag_name // "null"
+    '
+}
+
 print_banner() {
     echo ""
     echo "========================================="

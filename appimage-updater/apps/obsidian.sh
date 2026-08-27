@@ -8,11 +8,11 @@ extract_version() {
 }
 
 get_latest_version() {
-    github_latest "$REPO"
+    github_latest_with_asset "$REPO" "^Obsidian-[0-9.]+\\.AppImage$" 3
 }
 
 get_download_url() {
-    github_download_url "$REPO" "$1" "AppImage"
+    github_download_url "$REPO" "$1" "^Obsidian-[0-9.]+\\.AppImage$"
 }
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
