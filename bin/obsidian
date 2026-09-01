@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+shopt -s nullglob
+
+candidates=(~/Applications/Obsidian-[0-9.]*.AppImage)
+# Exclude arm64 builds on x86_64 so a stray download is never launched.
+if [ "$(uname -m)" = "x86_64" ]; then
+    filtered=()
+    for f in "${candidates[@]}"; do
+        [[ "$f" == *"-arm64.AppImage" ]] || filtered+=("$f")
+    done
+    candidates=("${filtered[@]}")
+fi
+
+if [ ${#candidates[@]} -eq 0 ]; then
+    echo "obsidian: no Obsidian-*.AppImage found in ~/Applications" >&2
+    exit 1
+fi
+
+# Highest version wins (sort -V), not lexicographic first.
+IFS=$'\n' sorted=($(printf '%s\n' "${candidates[@]}" | sort -V))
+APP="${sorted[-1]}"
+
+exec "$APP" "$@"
+#"$APP" "$@" >/dev/null 2>&1 &
+#disown
