@@ -8,6 +8,7 @@ export GITHUB_TOKEN
 
 APPS := \
 	aider-desk \
+	bruno \
 	arduino \
 	buzz \
 	dbgate \
@@ -17,6 +18,7 @@ APPS := \
 	obsidian \
 	redis-insight \
 	smplayer \
+	t3-code \
 	teams-for-linux \
 	veracrypt \
 	zcode
