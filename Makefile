@@ -16,8 +16,10 @@ APPS := \
 	mattermost \
 	mqtt-explorer \
 	obsidian \
+	orca \
 	redis-insight \
 	smplayer \
+	strata \
 	t3-code \
 	teams-for-linux \
 	veracrypt \
