@@ -18,7 +18,11 @@ Checks installed AppImages for updates and offers to download new versions.
         ├── logseq.sh                   ← logseq/logseq
         ├── mattermost.sh               ← mattermost/desktop
         ├── mqtt-explorer.sh            ← thomasnordquist/MQTT-Explorer
+        ├── nextcloud.sh                 ← download.nextcloud.com (web scraper)
         ├── obsidian.sh                 ← obsidianmd/obsidian-releases
+        ├── openra-dune-2000.sh         ← OpenRA/OpenRA (per-mod script)
+        ├── openra-red-alert.sh         ← OpenRA/OpenRA (per-mod script)
+        ├── openra-tiberian-dawn.sh     ← OpenRA/OpenRA (per-mod script)
         ├── orca.sh                     ← stablyai/orca (asar version probe)
         ├── redis-insight.sh            ← RedisInsight/RedisInsight (asar version probe)
         ├── smplayer.sh                 ← smplayer-dev/smplayer
@@ -26,6 +30,7 @@ Checks installed AppImages for updates and offers to download new versions.
         ├── t3-code.sh                  ← pingdotgg/t3code
         ├── teams-for-linux.sh          ← IsmaelMartinez/teams-for-linux
         ├── veracrypt.sh                ← veracrypt/VeraCrypt
+        ├── via.sh                      ← the-via/releases
         └── zcode.sh                    ← zcode.z.ai (web scraper)
 ```
 
@@ -70,7 +75,11 @@ The Makefile auto-detects the token from `gh auth token` if available.
 | `logseq` | Logseq |
 | `mattermost` | Mattermost Desktop |
 | `mqtt-explorer` | MQTT Explorer |
+| `nextcloud` | Nextcloud |
 | `obsidian` | Obsidian |
+| `openra-dune-2000` | OpenRA: Dune 2000 |
+| `openra-red-alert` | OpenRA: Red Alert |
+| `openra-tiberian-dawn` | OpenRA: Tiberian Dawn |
 | `orca` | Orca |
 | `redis-insight` | Redis Insight |
 | `smplayer` | SMPlayer |
@@ -78,6 +87,7 @@ The Makefile auto-detects the token from `gh auth token` if available.
 | `t3-code` | T3 Code |
 | `teams-for-linux` | Teams for Linux |
 | `veracrypt` | VeraCrypt |
+| `via` | VIA |
 | `zcode` | ZCode |
 | `all` | All of the above |
 
@@ -115,9 +125,25 @@ Desktop client for Mattermost, the self-hostable open-source team-messaging plat
 
 All-round MQTT client that gives you a structured, hierarchical overview of topics. Subscribe, publish, plot numeric payloads, and debug brokers and IoT devices without writing throwaway scripts.
 
+### Nextcloud
+
+Desktop sync client for Nextcloud, the self-hosted file storage and collaboration platform. Syncs files between your machine and your Nextcloud server with selective sync, conflict handling, and end-to-end encryption. The GitHub repo publishes no release assets, so the updater scrapes the official download server (`download.nextcloud.com/desktop/releases/Linux`) instead — same approach as ZCode.
+
 ### Obsidian
 
 Local-first Markdown knowledge base for notes, backed by a large community plugin and theme ecosystem. Notes live as plain files in a vault, linked together into a graph you own and can sync yourself.
+
+### OpenRA: Dune 2000
+
+Open-source reimplementation of Westwood's Dune 2000, running on the modern OpenRA engine with online multiplayer, replays, and updated UI. One of three per-mod scripts — each installs and versions its own AppImage independently. OpenRA AppImages carry no version in the filename, so the updater asks the engine binary (`--version` prints e.g. `release-20231010`, matching the GitHub tag). Playtest prereleases are frequent, so lookups use the stable-only helper with a 10-release window.
+
+### OpenRA: Red Alert
+
+Open-source reimplementation of Command & Conquer: Red Alert on the OpenRA engine — base building, ore harvesting, and multiplayer as you remember it, with modern resolution and networking. Version detection and playtest handling identical to the Dune 2000 script.
+
+### OpenRA: Tiberian Dawn
+
+Open-source reimplementation of the original Command & Conquer (Tiberian Dawn) on the OpenRA engine — GDI vs Nod with multiplayer and skirmish. Version detection and playtest handling identical to the Dune 2000 script.
 
 ### Orca
 
@@ -147,6 +173,10 @@ Unofficial Microsoft Teams client for Linux. Joins meetings, chats, and calls wh
 
 Disk encryption with strong security based on TrueCrypt. Creates encrypted volumes, encrypts whole partitions or system drives, and supports hidden volumes for plausible deniability.
 
+### VIA
+
+Configurator for VIA/QMK-compatible mechanical keyboards — remap keys, layers, lighting, and macros from a GUI instead of flashing firmware by hand. Ships as `via-X.Y.Z-linux.AppImage` from the `the-via/releases` repo (the installed file may carry a distro hash suffix, which the version regex tolerates).
+
 ### ZCode
 
 Z.ai's desktop agent harness that combines GLM models with leading AI coding agents and your existing tools, so you can plan, code, review, and deploy without friction. It has no GitHub releases feed, so the updater scrapes the version and download URL from the zcode.z.ai website instead.
@@ -157,8 +187,5 @@ These AppImages live in `~/Applications` but are installed/updated by hand:
 
 - **Bitwarden** — open-source password manager.
 - **Cursor** — AI-first code editor (pinned at 0.45.14).
-- **Nextcloud** — desktop sync client for self-hosted Nextcloud file storage.
-- **OpenRA (Dune 2000, Red Alert, Tiberian Dawn)** — open-source reimplementations of the classic Command & Conquer-era RTS games; each title is a separate AppImage.
 - **solidtime** — open-source time tracker for freelancers and agencies (projects, tasks, clients, billing).
 - **superProductivity** — to-do list, habit tracker, and time tracker in one.
-- **VIA** — configurator for VIA/QMK-compatible mechanical keyboards (remap keys, lighting, macros).

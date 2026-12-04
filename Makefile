@@ -15,7 +15,11 @@ APPS := \
 	logseq \
 	mattermost \
 	mqtt-explorer \
+	nextcloud \
 	obsidian \
+	openra-dune-2000 \
+	openra-red-alert \
+	openra-tiberian-dawn \
 	orca \
 	redis-insight \
 	smplayer \
@@ -23,6 +27,7 @@ APPS := \
 	t3-code \
 	teams-for-linux \
 	veracrypt \
+	via \
 	zcode
 
 .PHONY: all $(APPS)
