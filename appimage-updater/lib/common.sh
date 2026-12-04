@@ -65,6 +65,24 @@ github_latest_with_asset() {
     '
 }
 
+# Like github_latest_with_asset, but only considers stable (non-prerelease,
+# non-draft) releases. Needed when a repo ships frequent prereleases (e.g.
+# nightly builds) that would otherwise crowd the newest-with-asset lookup.
+github_latest_stable_with_asset() {
+    local repo="$1" filter="${2:-AppImage}" fetch="${3:-100}"
+    local resp
+    resp=$(github_api "https://api.github.com/repos/$repo/releases?per_page=$fetch")
+    if [ "$resp" = "null" ]; then
+        echo "null"
+        return
+    fi
+    echo "$resp" | jq -r --arg f "$filter" '
+        [ .[] | select(.prerelease == false and .draft == false)
+        | select((.assets // []) | map(select(.name | test($f; "i"))) | length > 0)
+        ][0].tag_name // "null"
+    '
+}
+
 print_banner() {
     echo ""
     echo "========================================="
