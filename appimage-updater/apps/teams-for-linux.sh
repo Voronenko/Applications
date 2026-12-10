@@ -4,7 +4,7 @@ FILE_PATTERN="teams-for-linux-*.AppImage"
 REPO="IsmaelMartinez/teams-for-linux"
 
 extract_version() {
-    basename "$1" | sed -E 's/teams-for-linux-([0-9.]+)_[a-f0-9]+\.AppImage/\1/'
+    basename "$1" | sed -E 's/teams-for-linux-([0-9.]+)[-_.][^A]*.*/\1/'
 }
 
 get_latest_version() {
@@ -12,7 +12,7 @@ get_latest_version() {
 }
 
 get_download_url() {
-    github_download_url "$REPO" "$1" "AppImage"
+    github_download_url "$REPO" "$1" "^teams-for-linux-[0-9.]+\\.AppImage$"
 }
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

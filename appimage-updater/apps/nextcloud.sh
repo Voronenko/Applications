@@ -7,7 +7,7 @@ FILE_PATTERN="Nextcloud-*.AppImage"
 NC_BASE="https://download.nextcloud.com/desktop/releases/Linux"
 
 extract_version() {
-    basename "$1" | sed -E 's/Nextcloud-([0-9.]+)-x86_64\.AppImage/\1/'
+    basename "$1" | sed -E 's/Nextcloud-([0-9.]+)-x86_64.*\.AppImage/\1/'
 }
 
 get_latest_version() {

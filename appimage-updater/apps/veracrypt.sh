@@ -4,7 +4,7 @@ FILE_PATTERN="VeraCrypt-*.AppImage"
 REPO="veracrypt/VeraCrypt"
 
 extract_version() {
-    basename "$1" | sed -E 's/VeraCrypt-([0-9.]+)-x86_64_[a-f0-9]+\.AppImage/\1/'
+    basename "$1" | sed -E 's/VeraCrypt-([0-9.]+)-x86_64.*\.AppImage/\1/'
 }
 
 # veracrypt/VeraCrypt tags releases as "VeraCrypt_X.Y.Z". Strip the prefix so
@@ -17,7 +17,7 @@ get_latest_version() {
 }
 
 get_download_url() {
-    github_download_url "$REPO" "VeraCrypt_$1" "x86_64.*AppImage"
+    github_download_url "$REPO" "VeraCrypt_$1" "^VeraCrypt-[0-9.]+-x86_64\\.AppImage$"
 }
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

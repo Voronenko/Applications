@@ -4,7 +4,7 @@ FILE_PATTERN="mattermost-desktop-*.AppImage"
 REPO="mattermost/desktop"
 
 extract_version() {
-    basename "$1" | sed -E 's/mattermost-desktop-([0-9.]+)-linux-x86_64_[a-f0-9]+\.AppImage/\1/'
+    basename "$1" | sed -E 's/mattermost-desktop-([0-9.]+)-linux-x86_64.*\.AppImage/\1/'
 }
 
 get_latest_version() {
@@ -12,7 +12,7 @@ get_latest_version() {
 }
 
 get_download_url() {
-    github_download_url "$REPO" "$1" "linux.*AppImage"
+    github_download_url "$REPO" "$1" "linux-x86_64.*AppImage"
 }
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
